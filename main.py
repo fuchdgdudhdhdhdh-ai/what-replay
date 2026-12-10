@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 from aiohttp import web
-from telethon import Button, TelegramClient, events
+from telethon import Button, TelegramClient, events, utils
 from telethon.errors import (
     FloodWaitError,
     PasswordHashInvalidError,
@@ -140,7 +140,7 @@ async def resolve_chat(text):
     if re.fullmatch(r"\d+", ref):
         return int("-100" + ref)
     ent = await user.get_entity(ref)
-    return ent.id
+    return utils.get_peer_id(ent)
 
 
 async def start_login(phone):
@@ -317,7 +317,7 @@ async def on_owner(event):
         await say("Шаблон обновлён, мониторю дальше.")
 
 
-@bot.on(events.CallbackQuery(from_users=OWNER_ID))
+@bot.on(events.CallbackQuery(func=lambda e: e.sender_id == OWNER_ID))
 async def on_cb(event):
     data = event.data.decode()
     if STATE["stage"] != "login_code":
@@ -356,7 +356,7 @@ async def on_new(event):
     if not KEY_RE.search(text):
         return
     reply = getattr(msg, "reply_to", None)
-    top = getattr(msg, "reply_to_top_id", None)
+    top = getattr(reply, "reply_to_top_id", None)
     if top is None and getattr(reply, "forum_topic", False):
         top = getattr(msg, "reply_to_msg_id", None)
     if top is not None and top in STATE["ignore_topics"]:

@@ -1,0 +1,5 @@
+state.json
+session.txt
+__pycache__/
+*.pyc
+.env

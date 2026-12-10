@@ -26,7 +26,7 @@ SESSION_STRING = os.environ.get("SESSION_STRING", "").strip()
 STATE_FILE = Path("state.json")
 SESSION_FILE = Path("session.txt")
 
-KEY_RE = re.compile(r"(сл[её]т|номер)", re.IGNORECASE)
+KEY_RE = re.compile(r"(слетел|номер)", re.IGNORECASE)
 PHONE_RE = re.compile(r"^\+\d{7,15}$")
 
 STATE = {
@@ -94,7 +94,7 @@ def code_kb():
 
 def help_text():
     return (
-        "Бот отвечает в группе на сообщения со словами «слет», «слёт», «номер».\n\n"
+        "Бот отвечает в группе на сообщения со словами «слетел», «номер».\n\n"
         "/status — текущее состояние\n"
         "/reset — сбросить настройки\n\n"
         "Любое новое сообщение в ЛС заменяет текст-шаблон."
@@ -304,7 +304,7 @@ async def on_owner(event):
         save()
         await say(
             f"Готово. Игнорирую темы: {STATE['ignore_topics']}.\n"
-            "Мониторю остальные темы и отвечаю шаблоном на «слет/слёт/номер».\n"
+            "Мониторю остальные темы и отвечаю шаблоном на «слетел/номер».\n"
             "После каждого ответа жду новый текст в ЛС."
         )
         return
